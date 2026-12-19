@@ -1,0 +1,117 @@
+:root {
+  --ink: #223b3a;
+  --blue: #295e58;
+  --green: #326451;
+  --red: #b45345;
+  --paper: #fefdf8;
+  --line: #263a3526;
+  --muted: #626e69;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --serif: 'Iowan Old Style', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font: 15px/1.35 var(--sans);
+  background: #fbf5e9;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* {box-sizing: border-box}
+body,h1,h2,h3,p {margin: 0}
+html:has(.home-screen),body:has(.home-screen) {overflow:hidden; overscroll-behavior:none}
+h1,h2,h3 {font: 400 32px/1.14 var(--serif); letter-spacing: -.034em}
+p {line-height: 1.52; color: var(--muted)}
+input,textarea,button,select {font: inherit; color: inherit; accent-color: var(--blue)}
+button {
+  cursor: pointer; background: transparent; border: none; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; padding: 0; margin: 0;
+  font-size: 14px; font-weight: 500; line-height: 1.23;
+  transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s;
+}
+button:disabled {opacity: .46; cursor: default}
+button svg {flex-shrink: 0}
+.primary,.secondary,.quiet,.icon {
+  min-height: 38px; padding: 0 16px; border-radius: 9px; white-space: nowrap;
+}
+.quiet {padding: 0 10px}
+.icon {width: 32px; height: 32px; padding: 0; min-height: 0; flex-shrink: 0}
+.brand {display: inline-flex; align-items: center; gap: 8px; font: 600 27px/1 var(--serif); letter-spacing: -.048em; white-space: nowrap}
+.brand img {width: 34px}
+.error {font-size: 14px; color: #923e35; overflow-wrap: anywhere}
+.actions-end {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; align-items: center; margin-top: 24px}
+@keyframes appear {from {opacity: 0; transform: translateY(6px)}}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {transition-duration: 0s !important; animation:none !important}
+}
+[hidden] {display:none !important}
+.primary {background-color:#245651; color:var(--paper)}
+.secondary {background-color:#faf9f4; border:1px solid #c9cdc5}
+:is(.primary,.secondary):not(.compact-action) {
+  letter-spacing:-.01em;
+  background-image:linear-gradient(#ffffff0d,transparent);
+  box-shadow:inset 0 1px #ffffff21,0 1px 2px #27352d17,0 3px 6px -4px #27352d1a;
+}
+.primary:not(.compact-action) {border:1px solid #122b2838}
+.primary:enabled:hover {background-color:#1e4c47}
+.secondary:enabled:hover {background-color:#f1f3ed; border-color:#aab8af}
+.primary:enabled:active {background-color:#193f3c}
+.secondary:enabled:active {background-color:#e7ede7}
+:is(.primary,.secondary):enabled:active {box-shadow:inset 0 1px 2px #1b32241c}
+:is(.primary,.secondary):disabled {box-shadow:none}
+.feature {min-height:46px; padding:0 20px; font-size:16px; gap:12px; border-radius:10px}
+.primary.compact-action {font-size:13px}
+.primary.danger {background-color:#a44234}
+.primary.danger:enabled:hover {background-color:#8e392d}
+.primary.danger:enabled:active {background-color:#793024}
+.primary:focus-visible,.secondary:focus-visible {outline-offset:3px}
+.quiet:enabled:hover,.icon:enabled:hover {background:#2646350e; color:var(--ink)}
+@media(prefers-reduced-motion:no-preference) {
+  button:not(.primary,.secondary,.quiet):enabled:active {transform:scale(.97); transition:transform 100ms var(--ease-out)}
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible {outline:2px solid #777670; outline-offset:2px}
+.panel-head {display:flex; align-items:center; gap:9px; height:46px; min-height:46px; flex:0 0 46px; padding:0 16px; border-bottom:none; font-size:13px; user-select:none}
+.disclosure {gap:7px; font:500 19px/1.2 var(--serif); letter-spacing:-.02em; min-height:32px; padding:0 5px; border-radius:6px}
+.disclosure svg {color:#77837d}
+.disclosure:hover {background:#3045390c}
+::selection {background-color:#cee2d8}
+
+/* Desktop selectors and their top-layer menu. */
+select {
+  appearance:none; -webkit-appearance:none; cursor:pointer; min-width:0; max-width:100%;
+  background-color:#fffefa; border:1px solid #29473a30; border-radius:9px; height:36px;
+  padding:0 33px 0 11px; text-overflow:ellipsis; color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23536b64' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 9px center; background-repeat:no-repeat; background-size:15px;
+  transition:background-color .15s,border-color .15s
+}
+select:enabled:hover,select[aria-expanded=true] {background-color:#f2f4ec; border-color:#879990}
+select:disabled {cursor:default;opacity:.6}
+.select-menu {
+  position:fixed; inset:auto; margin:0; padding:5px; border-radius:12px; border:1px solid #263a3526;
+  color:var(--ink); background:var(--paper); width:max-content; max-width:min(420px,95vw);
+  box-shadow:0 9px 28px #233d3121,0 2px 4px #233d310c; scrollbar-width:thin;
+  overflow:auto; overscroll-behavior:contain; animation:appear .12s var(--ease-out)
+}
+.select-menu button {
+  justify-content:flex-start; width:100%; display:flex; min-height:34px; padding:7px 13px 7px 29px;
+  border-radius:7px; position:relative; font:14px/1.35 var(--sans); text-align:left; overflow-wrap:anywhere
+}
+.select-menu button[aria-selected=true] {color:var(--green);font-weight:550}
+.select-menu button[aria-selected=true]::before {content:'';position:absolute;left:11px;top:12px;width:5px;height:9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.select-menu button:focus {background:#e7eee5;outline:none}
+
+.dashboard .content {view-transition-name:leaf}
+::view-transition {pointer-events:none}
+::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+::view-transition-image-pair(leaf) {isolation:isolate;overflow:hidden}
+::view-transition-old(leaf),::view-transition-new(leaf) {
+  animation-duration:300ms; animation-timing-function:cubic-bezier(.2,.72,.25,1);
+  animation-fill-mode:both; mix-blend-mode:normal; transform-origin:left center
+}
+::view-transition-old(leaf) {animation-name:leaf-out}
+::view-transition-new(leaf) {animation-name:leaf-in}
+:root[data-turn=back]::view-transition-old(leaf) {animation-name:leaf-back-out;transform-origin:right center}
+:root[data-turn=back]::view-transition-new(leaf) {animation-name:leaf-back-in;transform-origin:right center}
+@keyframes leaf-in {from{transform:perspective(1600px) translateX(4%) rotateY(10deg);opacity:0;filter:brightness(.93)}}
+@keyframes leaf-out {to{transform:perspective(1600px) translateX(-2%) rotateY(-5deg);opacity:0}}
+@keyframes leaf-back-in {from{transform:perspective(1600px) translateX(-4%) rotateY(-10deg);opacity:0;filter:brightness(.93)}}
+@keyframes leaf-back-out {to{transform:perspective(1600px) translateX(2%) rotateY(5deg);opacity:0}}

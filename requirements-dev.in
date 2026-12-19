@@ -1,0 +1,8 @@
+# Complete engineering environment for Apple Silicon and Python 3.12.
+# Packaging still uses scripts/requirements.txt and the optional speech group.
+-r scripts/requirements.txt
+-r service/search/requirements.txt
+-r engine/speech/requirements.txt
+packaging
+pytest
+pytest-asyncio

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-scratchpad"
+description = "Enables the scratchpad command without any pre-configured scope."
+commands.allow = ["scratchpad"]
+
+[[permission]]
+identifier = "deny-scratchpad"
+description = "Denies the scratchpad command without any pre-configured scope."
+commands.deny = ["scratchpad"]

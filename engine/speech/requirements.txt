@@ -1,0 +1,6 @@
+# Optional Python 3.12 build dependencies. Models install separately from Voice setup.
+pipecat-ai[moonshine,kokoro,silero]==1.18.0
+moonshine-voice==0.1.6
+google-crc32c>=1.5.0
+fireredvad==0.0.2
+torch>=2.6,<3

@@ -1,0 +1,7 @@
+# The hosted image check service. Not part of the desktop app bundle.
+fastapi>=0.162.0
+uvicorn>=0.54.0
+firebase-admin>=7.7.0
+httpx==0.28.1
+PyJWT==2.15.1
+cryptography==50.0.2

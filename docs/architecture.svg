@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" role="img" aria-labelledby="title desc">
+  <title id="title">Hootorial desktop architecture</title>
+  <desc id="desc">The Svelte desk and floating scratchpad run inside Tauri. Only the desk connects to the Python engine through private pipes. Native Swift handles capture and Mac speech. The engine owns the lesson and local data. It calls the tutor, the paper classifier and the materials service. The local demo uses fixtures and Firebase emulators.</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#223b3a;font-size:16px}
+      .title,.name{font-family:Georgia,serif;font-size:34px}
+      .name{font-size:23px}.small{font-size:14px;fill:#48635e}
+      .label{font-size:13px;font-weight:600;letter-spacing:1.7px;fill:#295e58}
+      .box{fill:#fffefa;stroke:#bfcfc6;stroke-width:1.2}
+      .link{stroke:#47776e;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+      .pair{marker-start:url(#arrow)}
+      .white{fill:#fffefa}.light{fill:#d6ebe3}.warm{fill:#79531e}
+    </style>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse">
+      <path d="M0 0 7 3.5 0 7Z" fill="#47776e"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="820" fill="#fcfaf4" rx="22"/>
+  <text x="42" y="54" class="title">Hootorial desktop</text>
+  <text x="1134" y="51" text-anchor="end" class="label">RUNTIME ARCHITECTURE</text>
+  <rect x="32" y="84" width="650" height="661" rx="19" fill="#edf2eb"/>
+  <rect x="756" y="84" width="392" height="661" rx="19" fill="#f4eddd"/>
+  <text x="55" y="120" class="label">ON THE MAC</text>
+  <text x="779" y="120" class="label warm">SERVICE PROCESSES</text>
+  <rect class="box" x="56" y="143" width="273" height="125" rx="12"/>
+  <text x="77" y="179" class="name">Svelte interface</text>
+  <text x="77" y="210">Desk, chat and materials</text>
+  <text x="77" y="239" class="small">web/src · typed events</text>
+  <rect class="box" x="392" y="143" width="266" height="125" rx="12"/>
+  <text x="413" y="179" class="name">Tauri + Swift</text>
+  <text x="413" y="210">Window, capture, Mac voice</text>
+  <text x="413" y="239" class="small">src-tauri/ · native/</text>
+  <path d="M332 203H388" class="link pair"/>
+  <rect class="box" x="56" y="294" width="273" height="80" rx="12"/>
+  <text x="77" y="325" class="name">Floating scratchpad</text>
+  <text x="77" y="351" class="small">Only the latest page revision</text>
+  <path class="link" d="M194 270V291"/>
+  <path class="link pair" d="M527 272V400"/>
+  <text x="512" y="328" text-anchor="end" class="small">Private pipes</text>
+  <text x="512" y="349" text-anchor="end" class="small">JSON lines</text>
+  <rect x="56" y="404" width="602" height="188" rx="12" fill="#23564f"/>
+  <text x="79" y="443" class="name white">Python lesson engine</text>
+  <text x="79" y="475" class="light">engine/application.py → session/ → providers/</text>
+  <path d="M79 496H636" stroke="#80a29b" stroke-width="1"/>
+  <text x="79" y="527" class="white">Speech + vision</text>
+  <text x="79" y="555" class="light small">Audio and frame filters</text>
+  <text x="284" y="527" class="white">Study</text>
+  <text x="284" y="555" class="light small">Memory and quizzes</text>
+  <text x="467" y="527" class="white">Materials</text>
+  <text x="467" y="555" class="light small">Files and excerpts</text>
+  <path d="M355 595V637" class="link pair"/>
+  <rect class="box" x="56" y="641" width="602" height="82" rx="12"/>
+  <text x="79" y="674" class="name">Local storage</text>
+  <text x="79" y="700" class="small">SQLite chats, study data and guest files · Cached speech models</text>
+  <rect class="box" x="779" y="143" width="346" height="130" rx="12"/>
+  <text x="800" y="181" class="name">Tutor</text>
+  <text x="800" y="211">OpenAI in live sessions</text>
+  <text x="800" y="240" class="small">The demo uses an in-process fixture.</text>
+  <rect class="box" x="779" y="304" width="346" height="130" rx="12"/>
+  <text x="800" y="341" class="name">Paper checks</text>
+  <text x="800" y="371">Decisions or local fixture</text>
+  <text x="800" y="400" class="small">service/app.py · service/demo.py</text>
+  <rect class="box" x="779" y="465" width="346" height="152" rx="12"/>
+  <text x="800" y="502" class="name">Materials API</text>
+  <text x="800" y="532">Upload, Office conversion and OCR</text>
+  <text x="800" y="559">Keyword and vector search</text>
+  <text x="800" y="589" class="small">service/search/ · Private SQLite index</text>
+  <rect class="box" x="779" y="648" width="346" height="75" rx="12"/>
+  <text x="800" y="679" class="name">Firebase emulators</text>
+  <text x="800" y="704" class="small">Auth · Firestore · Storage</text>
+  <g class="link">
+    <path d="M661 440H702V207H775"/>
+    <path d="M661 475H726V366H775"/>
+    <path d="M661 542H775"/>
+    <path d="M952 620V645"/>
+    <path d="M661 571H706V687H775"/>
+  </g>
+  <text x="42" y="787" class="small">Arrows show the main calls. The local demo runs on loopback. Speech audio stays on the Mac.</text>
+</svg>

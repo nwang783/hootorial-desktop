@@ -1,0 +1,31 @@
+{
+  "productName": "Hootorial",
+  "identifier": "com.hootorial.desktop",
+  "version": "0.1.0",
+  "build": { "frontendDist": "../web/dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "desk",
+          "description": "Only the local desk can contact the engine and Mac media controls.",
+          "windows": ["main"],
+          "permissions": ["allow-send", "allow-media", "allow-scratchpad", "core:window:allow-start-dragging"]
+        },
+        {
+          "identifier": "floating-pad",
+          "description": "The floating view can only control its own window.",
+          "windows": ["scratchpad"],
+          "permissions": ["allow-scratchpad", "core:window:allow-start-dragging"]
+        }
+      ],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src hootframe:; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "icon": ["icons/icon.png", "icons/icon.icns"],
+    "macOS": { "minimumSystemVersion": "14.0" }
+  }
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root {color:#223b3a; accent-color:#295e58; font:16px/1.45 system-ui,sans-serif}
+  html,body,body>div,body>main,body>section,svg,canvas {background:transparent !important}
+  body {margin:0; display:flow-root; text-align:center}
+  :where(svg,canvas) {max-width:100%; height:auto; margin-inline:auto}
+  :where(h1,h2,h3,output,svg text) {font-family:"Iowan Old Style",Georgia,serif}
+  :where(input,button,select) {font:inherit; color:inherit}
+  :where(label) {display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+  .hoot-activity {
+    --ink:#223b3a; --teal:#295e58; --gold:#a67430; --red:#994333;
+    --paper:#fffefa; --rule:#29473a24; --field:#29473a42;
+    padding:3px; text-align:left; font:15px/1.55 -apple-system,system-ui,sans-serif;
+    overflow-wrap:anywhere; -webkit-font-smoothing:antialiased
+  }
+  .hoot-activity * {box-sizing:border-box}
+  .hoot-activity :is(svg,canvas) {display:block; margin:0 auto 18px}
+  .hoot-activity :is(h2,h3,legend) {
+    font:normal 21px/1.32 "Iowan Old Style",Georgia,serif; letter-spacing:-.02em; color:var(--ink)
+  }
+  .hoot-activity fieldset {border:0; min-width:0; padding:0; margin:0}
+  .hoot-activity fieldset:has(~ fieldset) {border-bottom:1px solid var(--rule); padding-bottom:22px; margin-bottom:24px}
+  .hoot-activity legend {padding:0; margin-bottom:10px; max-width:100%}
+  .hoot-activity p {margin:0 0 12px}
+  .hoot-activity label {display:block; margin-top:12px}
+  .hoot-activity label:has(input:is([type=radio],[type=checkbox])) {
+    display:flex; flex-wrap:nowrap; align-items:center; gap:11px; margin-top:7px;
+    padding:9px 13px; background:#fffefad9; border:1px solid var(--rule); border-radius:9px; cursor:pointer
+  }
+  .hoot-activity label:has(input:is([type=radio],[type=checkbox])):hover {border-color:#829891}
+  .hoot-activity label:has(input:is([type=radio],[type=checkbox]):checked) {
+    border-color:#598479; background:#e8f0e9
+  }
+  .hoot-activity input:is([type=radio],[type=checkbox]) {margin:0; width:15px; height:15px; flex:none; align-self:center}
+  .hoot-activity :where(input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),textarea,select) {
+    display:block; width:100%; min-width:0; max-width:100%; margin-top:7px; padding:9px 12px;
+    border:1px solid var(--field); border-radius:9px; color:var(--ink);
+    background:var(--paper); font:inherit; box-shadow:inset 0 1px 2px #223b3a07
+  }
+  .hoot-activity label:has(textarea) + label {margin-top:18px}
+  .hoot-activity textarea {resize:vertical; min-height:6em; line-height:1.5}
+  .hoot-activity :is(textarea,select,input,button):focus-visible {outline:2px solid #527a70; outline-offset:1px}
+  .hoot-activity label:has(>select), .hoot-activity .binary {
+    display:grid; align-items:center; grid-template-columns:minmax(0,1fr) 118px;
+    gap:8px 18px; margin:0; padding:10px 0
+  }
+  .hoot-activity label:has(>select) + label:has(>select), .hoot-activity .binary + .binary {
+    border-top:1px solid var(--rule)
+  }
+  .hoot-activity select {
+    appearance:none; -webkit-appearance:none; cursor:pointer; margin:0; padding:7px 30px 7px 11px;
+    font-size:14px; text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23536b64' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position:right 9px center; background-repeat:no-repeat; background-size:15px
+  }
+  .hoot-activity select:has(option[value=""]:checked) {color:#626e69}
+  .hoot-activity .binary {grid-template-columns:minmax(0,1fr) 66px 66px; column-gap:0}
+  .hoot-activity .binary > span {padding-right:18px}
+  .hoot-activity .binary > label:has(input[type=radio]) {
+    position:relative; justify-content:center; margin:0; padding:7px 0; font-size:14px;
+    border-color:var(--field); border-radius:8px 0 0 8px; background:var(--paper)
+  }
+  .hoot-activity .binary > label + label:has(input[type=radio]) {border-radius:0 8px 8px 0; margin-left:-1px}
+  .hoot-activity .binary input[type=radio] {position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer}
+  .hoot-activity .binary > label:has(input[type=radio]):hover {background:#edf2eb}
+  .hoot-activity .binary > label:has(input[type=radio]:checked) {
+    background:var(--teal); border-color:var(--teal); color:var(--paper); z-index:1
+  }
+  .hoot-activity .binary > label:has(:focus-visible) {outline:2px solid #527a70; outline-offset:1px; z-index:2}
+  @media(max-width:440px) {
+    .hoot-activity label:has(>select), .hoot-activity .binary {grid-template-columns:1fr 1fr; padding:13px 0}
+    .hoot-activity .binary > span {grid-column:1/-1; padding:0}
+    .hoot-activity label:has(>select) {grid-template-columns:minmax(0,1fr)}
+  }
+  .hoot-activity button {border:1px solid #295e5840; padding:7px 16px; border-radius:10px;
+    font-size:14px; background:#f4f5ed; color:var(--teal); cursor:pointer}
+  .hoot-activity button:hover {background:#e8f0e9}
+  @media(prefers-reduced-motion:reduce){.hoot-activity *{animation:none!important; transition:none!important}}
+</style>
+<script>
+  // Keep desktop file drops out of generated exercises and scratchpad scripts.
+  for (const kind of ['dragenter','dragover','drop']) {
+    addEventListener(kind, event => {
+      if (!event.dataTransfer?.types.includes('Files')) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      event.dataTransfer.dropEffect = 'none'
+    }, true)
+  }
+  // Only the outer app can open this one-shot response channel. No background
+  // submissions or input events are forwarded to the tutor.
+  addEventListener('message', event => {
+    if(event.source!==parent || event.data!=='hoot:answers' || event.ports.length!==1)return
+    const fields=[]
+    for (const control of document.querySelectorAll('input[name],select[name],textarea[name]')) {
+      if(!control.name || control.matches(':disabled') || !control.getClientRects().length)continue
+      if(['file','hidden','password','button','submit','reset','image'].includes(control.type))continue
+      if(['radio','checkbox'].includes(control.type) && !control.checked)continue
+      const values=control.multiple ? Array.from(control.selectedOptions,x=>x.value) : [control.value]
+      for(const value of values){
+        const answer=value.trim().replace(/\s+/g,' ')
+        if(answer)fields.push([control.name,answer])
+      }
+      if(fields.length>24)break
+    }
+    event.ports[0].postMessage(fields)
+    event.ports[0].close()
+  })
+  addEventListener('DOMContentLoaded', () => {
+    // Report intrinsic size after layout and after scripts draw or resize their content.
+    let pending = false
+    function reportSize() {
+      pending = false
+      const body = document.body
+      if (body) parent.postMessage({hootHeight: Math.max(body.scrollHeight,body.offsetHeight)}, '*')
+    }
+    function measure() {
+      if (pending) return
+      pending = true
+      if (document.hidden) setTimeout(reportSize, 150)
+      else requestAnimationFrame(reportSize)
+    }
+    // Hidden WebKit views can suspend both frame callbacks and ResizeObserver.
+    // Track layout changes at a lower rate until the desk returns to the front.
+    const changes = new MutationObserver(measure)
+    function visibility() {
+      changes.disconnect()
+      if (document.hidden) changes.observe(document.body, {
+        subtree:true, childList:true, attributeFilter:['style','class','hidden']
+      })
+      reportSize()
+    }
+    new ResizeObserver(measure).observe(document.body)
+    document.addEventListener('visibilitychange', visibility)
+    addEventListener('load', measure)
+    visibility()
+    // Scroll the board from inside the opaque frame. Never forward keyboard or field data.
+    let scale=0
+    function pinch(e,ratio){
+      e.preventDefault()
+      parent.postMessage({hootPinch:[ratio,e.clientX/innerWidth,e.clientY/innerHeight]},'*')
+    }
+    addEventListener('gesturestart',e=>{e.preventDefault();scale=1},{passive:false})
+    addEventListener('gesturechange',e=>{
+      if(scale && e.scale>0){pinch(e,e.scale/scale);scale=e.scale}
+    },{passive:false})
+    addEventListener('gestureend',e=>{e.preventDefault();scale=0},{passive:false})
+    addEventListener('wheel', e => {
+      if(e.ctrlKey){if(!scale)pinch(e,Math.exp(-e.deltaY*.01));return}
+      if (e.defaultPrevented) return
+      if (document.documentElement.scrollHeight > innerHeight+2) return
+      e.preventDefault()
+      const factor = e.deltaMode===1 ? 16 : e.deltaMode===2 ? innerHeight : 1
+      parent.postMessage({hootScroll:[e.deltaX*factor,e.deltaY*factor]}, '*')
+    },{passive:false})
+    let drag
+    addEventListener('pointerdown',e=>{
+      if (e.button!==0 || e.defaultPrevented ||
+          e.target.closest('input,button,select,textarea,label,a,canvas,[role=slider],[draggable=true],[contenteditable],svg [onclick],svg [onpointerdown]')) return
+      if (e.target.closest('svg') && e.target !== e.target.closest('svg') && getComputedStyle(e.target).cursor.match(/pointer|grab|move|resize/)) return
+      document.body.setPointerCapture(e.pointerId)
+      drag = {id:e.pointerId,x:e.screenX,y:e.screenY}
+      e.preventDefault()
+    })
+    addEventListener('pointermove',e=>{
+      if (drag?.id !== e.pointerId) return
+      parent.postMessage({hootScroll:[drag.x-e.screenX,drag.y-e.screenY]}, '*')
+      drag.x=e.screenX
+      drag.y=e.screenY
+    })
+    addEventListener('lostpointercapture',()=>drag=undefined)
+  })
+</script>

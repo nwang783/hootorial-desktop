@@ -1,0 +1,30 @@
+{
+  "name": "hootorial-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json",
+    "test": "npm run build && node --test src/voice/voice.test.mjs && node src/paper/check.mjs && node src/preview.check.mjs",
+    "check:python": "pyright --project ../pyrightconfig.json"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.17",
+    "katex": "^0.19.1",
+    "marked": "^18.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tsconfig/svelte": "^5.0.8",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^24.19.2",
+    "pyright": "1.1.414",
+    "svelte": "^5.57.2",
+    "svelte-check": "^4.7.7",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.5"
+  }
+}

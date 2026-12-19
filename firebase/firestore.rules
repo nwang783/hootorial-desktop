@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Material metadata is managed by the authenticated backend only.
+    match /students/{uid}/items/{id} {
+      allow read, write: if false;
+    }
+
+    // Only the authenticated owner can submit a summary. No client reads or lists.
+    match /telemetry/{uid}/sessions/{id} {
+      function counters(m) {
+        return m is map && m.keys().hasOnly([
+          'annotations', 'automatic', 'cancellations', 'candidates', 'checkpoints',
+          'corrections', 'decisions_calls', 'detected', 'direct', 'duplicates', 'excluded',
+          'failures', 'feedback', 'file_changes', 'interruptions', 'offers', 'page_changes',
+          'pages', 'reviewed', 'revisions', 'revisits', 'silent', 'suppressed',
+          'synthesized_chars', 'uncertain'
+        ])
+          && m.get('annotations', 0) is number
+          && m.get('automatic', 0) is number
+          && m.get('cancellations', 0) is number
+          && m.get('candidates', 0) is number
+          && m.get('checkpoints', 0) is number
+          && m.get('corrections', 0) is number
+          && m.get('decisions_calls', 0) is number
+          && m.get('detected', 0) is number
+          && m.get('direct', 0) is number
+          && m.get('duplicates', 0) is number
+          && m.get('excluded', 0) is number
+          && m.get('failures', 0) is number
+          && m.get('feedback', 0) is number
+          && m.get('file_changes', 0) is number
+          && m.get('interruptions', 0) is number
+          && m.get('offers', 0) is number
+          && m.get('page_changes', 0) is number
+          && m.get('pages', 0) is number
+          && m.get('reviewed', 0) is number
+          && m.get('revisions', 0) is number
+          && m.get('revisits', 0) is number
+          && m.get('silent', 0) is number
+          && m.get('suppressed', 0) is number
+          && m.get('synthesized_chars', 0) is number
+          && m.get('uncertain', 0) is number;
+      }
+      function timing(m) {
+        return m is map && m.keys().hasOnly([
+          'automatic_count', 'automatic_first_token_count', 'automatic_first_token_median',
+          'automatic_first_token_p95', 'automatic_median', 'automatic_p95', 'decisions_count',
+          'decisions_median', 'decisions_p95', 'direct_count', 'direct_first_token_count',
+          'direct_first_token_median', 'direct_first_token_p95', 'direct_median', 'direct_p95',
+          'response_audio_count', 'response_audio_median', 'response_audio_p95',
+          'student_speaking', 'tutor_speaking'
+        ])
+          && m.get('automatic_count', 0) is number
+          && m.get('automatic_first_token_count', 0) is number
+          && m.get('automatic_first_token_median', 0) is number
+          && m.get('automatic_first_token_p95', 0) is number
+          && m.get('automatic_median', 0) is number
+          && m.get('automatic_p95', 0) is number
+          && m.get('decisions_count', 0) is number
+          && m.get('decisions_median', 0) is number
+          && m.get('decisions_p95', 0) is number
+          && m.get('direct_count', 0) is number
+          && m.get('direct_first_token_count', 0) is number
+          && m.get('direct_first_token_median', 0) is number
+          && m.get('direct_first_token_p95', 0) is number
+          && m.get('direct_median', 0) is number
+          && m.get('direct_p95', 0) is number
+          && m.get('response_audio_count', 0) is number
+          && m.get('response_audio_median', 0) is number
+          && m.get('response_audio_p95', 0) is number
+          && m.get('student_speaking', 0) is number
+          && m.get('tutor_speaking', 0) is number;
+      }
+      function usage(m) {
+        return m is map && m.keys().hasOnly([
+          'context_ratio', 'decisions_cache_write_tokens', 'decisions_cached_tokens',
+          'decisions_estimated_usd', 'decisions_images', 'decisions_input_tokens',
+          'decisions_output_tokens', 'decisions_pixels', 'decisions_requests',
+          'tutor_cache_write_tokens', 'tutor_cached_tokens', 'tutor_estimated_usd',
+          'tutor_images', 'tutor_input_tokens', 'tutor_output_tokens', 'tutor_pixels',
+          'tutor_requests'
+        ])
+          && m.get('context_ratio', 0) is number
+          && m.get('decisions_cache_write_tokens', 0) is number
+          && m.get('decisions_cached_tokens', 0) is number
+          && m.get('decisions_estimated_usd', 0) is number
+          && m.get('decisions_images', 0) is number
+          && m.get('decisions_input_tokens', 0) is number
+          && m.get('decisions_output_tokens', 0) is number
+          && m.get('decisions_pixels', 0) is number
+          && m.get('decisions_requests', 0) is number
+          && m.get('tutor_cache_write_tokens', 0) is number
+          && m.get('tutor_cached_tokens', 0) is number
+          && m.get('tutor_estimated_usd', 0) is number
+          && m.get('tutor_images', 0) is number
+          && m.get('tutor_input_tokens', 0) is number
+          && m.get('tutor_output_tokens', 0) is number
+          && m.get('tutor_pixels', 0) is number
+          && m.get('tutor_requests', 0) is number;
+      }
+      function valid(d) {
+        return d.keys().hasOnly([
+          'session_id', 'schema', 'app', 'platform', 'mode', 'started', 'model', 'price_version',
+          'duration', 'active', 'idle', 'reason', 'complete', 'counters', 'timing', 'usage'
+        ]) && d.session_id == id
+          && id.matches('[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}')
+          && d.schema == 1 && d.app == 'desktop-v1'
+          && d.platform in ['Darwin', 'Windows', 'Linux']
+          && d.mode in ['local', 'developer', 'plan', 'demo']
+          && d.model in ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'other']
+          && d.price_version is string && d.price_version.matches('[a-z0-9-]{1,64}')
+          && d.reason in ['running', 'end', 'timeout']
+          && d.complete == (d.reason != 'running')
+          && d.started is int && d.started > 0
+          && d.duration is number && d.duration >= 0
+          && d.active is number && d.active >= 0 && d.active <= d.duration
+          && d.idle is number && d.idle >= 0 && d.idle <= d.duration
+          && counters(d.counters) && timing(d.timing) && usage(d.usage);
+      }
+      allow create: if owner(uid) && valid(request.resource.data);
+      allow update: if owner(uid) && valid(request.resource.data)
+        && request.resource.data.started == resource.data.started
+        && request.resource.data.duration >= resource.data.duration
+        && (!resource.data.complete || request.resource.data == resource.data);
+    }
+  }
+}

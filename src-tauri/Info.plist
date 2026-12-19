@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Show your paper on the desk when you select a camera.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Listen to your question when you turn on the microphone.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Convert your spoken questions to text on this Mac.</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>Show the window you select on your desk.</string>
+</dict>
+</plist>

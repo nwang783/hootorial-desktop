@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // All originals are private. The backend authorizes each upload and read.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
